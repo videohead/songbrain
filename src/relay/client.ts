@@ -49,7 +49,8 @@ export function createRelayClient(h: Handlers) {
   function connect() {
     if (closed) return;
     const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-    ws = new WebSocket(`${proto}://${location.host}/ws`);
+    const base = (import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '');
+    ws = new WebSocket(`${proto}://${location.host}${base}/ws`);
     ws.onopen = () => {
       retry = 500;
       send({ type: 'hello', tabId: id });
